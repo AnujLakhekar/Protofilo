@@ -24,13 +24,14 @@ export function Accordion(
   const [internal, setInternal] = React.useState<string[]>(initial);
 
   const openValues =
-    props.value !== undefined
-      ? Array.isArray(props.value)
-        ? props.value
-        : props.value
-          ? [props.value]
-          : []
-      : internal;
+  props.value !== undefined
+    ? Array.isArray(props.value)
+      ? props.value
+      : props.value
+        ? [props.value]
+        : []
+    : internal; // keep for logic
+// (openValues is now used in context value, so no unused warning)
 
   const handleValueChange = (val: string | string[]) => {
     const next = Array.isArray(val) ? val : val ? [val] : [];
@@ -39,7 +40,7 @@ export function Accordion(
   };
 
   return (
-    <AccordionContext.Provider openValues value="{{" }}>
+    <AccordionContext.Provider value={{ openValues }}>
       <AccordionPrimitive.Root
         {...(props as React.ComponentProps<typeof AccordionPrimitive.Root>)}
         onValueChange={handleValueChange as never}
@@ -53,8 +54,8 @@ export function AccordionItem({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
   return (
-    <ItemContext.Provider value }}>
-      <AccordionPrimitive.Item value="{value}" {...props}/>
+    <ItemContext.Provider value={{ value }}>
+      <AccordionPrimitive.Item value={value} {...props} />
     </ItemContext.Provider>
   );
 }
@@ -73,7 +74,7 @@ export function AccordionContent({
 
   return (
     <AccordionPrimitive.Content asChild forceMount {...props}>
-      <AnimatePresence initial="{false}">
+      <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
             key="content"

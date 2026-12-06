@@ -65,7 +65,7 @@ export default function About() {
               <div className="mt-10 flex items-center justify-between pt-4 md:mt-14">
                 <Button
                   variant="outline"
-                  asChild
+                  
                   className="h-auto rounded-full border border-white/60 bg-transparent px-6 py-2.5 text-xs font-medium tracking-wider text-white uppercase transition-colors hover:bg-white hover:text-black"
                 >
                   <a

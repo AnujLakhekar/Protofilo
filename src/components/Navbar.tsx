@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { ArrowRight, Menu, X } from "lucide-react"
-import { Button } from "../components/ui/button"
+import { Menu, X } from "lucide-react"
+
 import {
   NavigationMenu,
   NavigationMenuItem,
