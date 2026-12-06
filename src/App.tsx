@@ -6,6 +6,11 @@ import {
   RotatingTextContainer,
 } from "@animate-ui/react/primitives/texts/rotating";
 import { useDevice } from "./hookes/useDevice";
+import user from "./dummy/user.json";
+import ProjectsDisplay from "./components/projects";
+import Services from "./components/Services";
+import About from "./components/About";
+import Contact from "./components/Contact";
 
 export function Tagline({ elements }: { elements: string[] }) {
   return (
@@ -16,25 +21,30 @@ export function Tagline({ elements }: { elements: string[] }) {
 }
 
 const SPECIALTIES = [
-  "Creating Website Design.",
-  "Interactive Web Apps.",
-  "Creative Development.",
-  "UI/UX & Graphics.",
+  `${user.personal.jobTitle}.`,
+  "React & Next.js Apps.",
+  "User Experiences.",
+  "Clean UI & Scalable Code.",
 ];
 
 export default function App() {
   const { isMobile, isTablet } = useDevice();
+  const displayName = user.personal.nickname || user.personal.name.split(" ")[0];
 
   return (
-    <main className="relative h-dvh w-full overflow-hidden bg-black text-white">
+    <main className="relative min-h-dvh w-full overflow-x-hidden bg-black text-white">
       {/* Top Navbar */}
       <div className="fixed top-0 left-0 z-50 w-full">
         <Navbar show={true} />
       </div>
 
+      {/* Hero Section */}
       {isMobile ? (
         /* MOBILE LAYOUT: ASCII centered upper, text anchored bottom-right */
-        <section className="mx-auto flex h-full w-full flex-col justify-between px-5 pt-20 pb-8">
+        <section
+          id="home"
+          className="mx-auto flex h-dvh w-full flex-col justify-between px-5 pt-20 pb-8"
+        >
           <div className="flex flex-1 items-center justify-center overflow-hidden">
             <div className="scale-[0.65] sm:scale-75">
               <Ascii piece={tesseract} />
@@ -50,16 +60,19 @@ export default function App() {
             </div>
 
             <h1 className="-mr-1 text-[22vw] leading-[0.82] font-bold tracking-tighter text-white uppercase select-none">
-              ANUJ
+              {displayName}
             </h1>
           </div>
         </section>
       ) : (
-        /* TABLET & PC LAYOUT: Side-by-side grid, ASCII left/top, Text bottom-right */
-        <section className="mx-auto grid h-full max-w-7xl grid-cols-12 items-stretch px-8 pt-24 pb-10">
+        /* TABLET & PC LAYOUT: Side-by-side grid, ASCII left, Text bottom-right */
+        <section
+          id="home"
+          className="mx-auto grid h-dvh max-w-7xl grid-cols-12 items-stretch px-8 pt-24 pb-10"
+        >
           {/* Left Side: ASCII Visual */}
           <div className="col-span-6 flex items-center justify-start">
-            <div className={isTablet ? "scale-75 origin-left" : "scale-100"}>
+            <div className={isTablet ? "origin-left scale-75" : "scale-100"}>
               <Ascii piece={tesseract} />
             </div>
           </div>
@@ -74,11 +87,23 @@ export default function App() {
             </div>
 
             <h1 className="-mr-1 text-[12vw] leading-[0.82] font-bold tracking-tighter text-white uppercase select-none xl:text-[175px]">
-              ANUJ
+              {displayName}
             </h1>
           </div>
         </section>
       )}
+
+      {/* Projects Section */}
+      <ProjectsDisplay />
+
+      {/* Services Accordion Section */}
+      <Services />
+
+      {/* About Me Section */}
+      <About />
+
+      {/* Contact / Let's Talk Footer Section */}
+      <Contact />
     </main>
   );
 }

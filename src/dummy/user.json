@@ -4,7 +4,7 @@
     "nickname": "Anuj",
     "url": "https://anujlakhekar.is-a.dev/",
     "image": "/me.png",
-    "jobTitle": "Full-Stack Developer",
+    "jobTitle": "Full-Stack Developement",
     "description": "Full-stack developer specializing in high-performance React and Next.js applications. I create scalable, 60fps digital experiences with a focus on clean code and exceptional user interfaces.",
     "address": {
       "locality": "Nagpur, India"
@@ -29,14 +29,29 @@
     }
   ],
   "skills": [
+    "JavaScript",
+    "TypeScript",
     "React",
     "Next.js",
-    "Typescript",
     "Node.js",
     "Python",
-    "Kubernetes",
+    "C",
+    "C++",
     "Java",
-    "C#"
+    "Rust",
+    "Tauri",
+    "GDScript",
+    "Godot 4",
+    "Tailwind CSS",
+    "Shadcn UI",
+    "Radix UI",
+    "Three.js",
+    "GSAP",
+    "MongoDB",
+    "Appwrite",
+    "Firebase",
+    "Supabase",
+    "Git"
   ],
   "projects": [
     {
@@ -59,7 +74,7 @@
       "dates": "current",
       "description": "An gdscript based game with node based state machine and ai players",
       "video": "/foot.mp4",
-      "image": "/football.png",
+      "image": "/title.png",
       "website": "https://foot-and-ball.vercel.app/",
       "tags": [
         "Godot engine",
