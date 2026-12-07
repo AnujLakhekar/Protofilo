@@ -14,7 +14,6 @@ import Contact from "./components/Contact";
 import { useLoading } from "./provider/Loading_context";
 import SKillUI from "./components/SkillUI";
 import { useState } from "react";
-import { bigText } from "ascii.rest/pieces";
 
 
 const PIECES = [
