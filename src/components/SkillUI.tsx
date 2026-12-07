@@ -2,7 +2,7 @@ import { useLoading } from "../provider/Loading_context";
 import { Button } from "@animate-ui/react/primitives/buttons/button";
 import { Blur } from "@animate-ui/react/primitives/effects/blur";
 import fallbackUser from "../dummy/user.json";
-import { BubbleBackground } from "../components/animate-ui/backgrounds/bubble";
+
 
 export default function SkillUI({ tapScale = 0.95 }: { tapScale?: number }) {
   const { user } = useLoading();
@@ -16,12 +16,6 @@ export default function SkillUI({ tapScale = 0.95 }: { tapScale?: number }) {
       id="skills"
       className="relative w-full overflow-hidden bg-black py-16 text-white md:py-24"
     >
-      {/* Contained Bubble Background with subtle opacity so it blends with the dark theme */}
-      <BubbleBackground
-        interactive={true}
-        className="absolute inset-0 opacity-35"
-      />
-
       {/* Top & Bottom Edge Fade to blend seamlessly into adjacent black sections */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black to-transparent" />
