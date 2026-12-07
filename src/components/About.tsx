@@ -2,7 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { Blur } from "@animate-ui/react/primitives/effects/blur";
 import { Button } from "./ui/button";
 import { useDevice } from "../hookes/useDevice";
-import user from "../dummy/user.json";
+import { useLoading } from "../provider/Loading_context";
+import fallbackUser from "../dummy/user.json";
 
 const getShortSocialLabel = (url: string) => {
   if (url.includes("github")) return "GH";
@@ -14,6 +15,9 @@ const getShortSocialLabel = (url: string) => {
 
 export default function About() {
   const { isMobile } = useDevice();
+  const { user } = useLoading();
+
+  const activeUser = user ?? fallbackUser;
 
   return (
     <section
@@ -44,17 +48,17 @@ export default function About() {
                   <p>
                     I&apos;m a{" "}
                     <span className="font-semibold text-white">
-                      {user.personal.jobTitle}
+                      {activeUser.personal.jobTitle}
                     </span>{" "}
                     focused on{" "}
                     <span className="font-semibold text-white">
                       React, Next.js, and Interactive Web Design
                     </span>
-                    . {user.about.content}
+                    . {activeUser.about.content}
                   </p>
 
                   <p className="text-neutral-400">
-                    {user.personal.description}
+                    {activeUser.personal.description}
                   </p>
                 </div>
               </Blur>
@@ -65,11 +69,10 @@ export default function About() {
               <div className="mt-10 flex items-center justify-between pt-4 md:mt-14">
                 <Button
                   variant="outline"
-                  
                   className="h-auto rounded-full border border-white/60 bg-transparent px-6 py-2.5 text-xs font-medium tracking-wider text-white uppercase transition-colors hover:bg-white hover:text-black"
                 >
                   <a
-                    href={user.personal.url}
+                    href={activeUser.personal.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5"
@@ -80,7 +83,7 @@ export default function About() {
                 </Button>
 
                 <div className="flex items-center gap-5 text-xs font-medium tracking-widest text-neutral-300 uppercase">
-                  {user.personal.social.map((link) => (
+                  {activeUser.personal.social.map((link) => (
                     <a
                       key={link}
                       href={link}
@@ -105,8 +108,8 @@ export default function About() {
             <Blur inView delay={120} className="w-full">
               <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-950 md:aspect-[5/4]">
                 <img
-                  src={user.personal.image}
-                  alt={user.personal.name}
+                  src={activeUser.personal.image}
+                  alt={activeUser.personal.name}
                   className="h-full w-full object-cover grayscale contrast-110 transition-transform duration-700 ease-out hover:scale-103"
                 />
               </div>

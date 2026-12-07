@@ -2,11 +2,16 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Blur, Blurs } from "@animate-ui/react/primitives/effects/blur";
 import { useDevice } from "../hookes/useDevice";
-import user from "../dummy/user.json";
+import { useLoading } from "../provider/Loading_context";
+import fallbackUser from "../dummy/user.json";
 
 export default function ProjectsDisplay() {
   const { isMobile } = useDevice();
+  const { user } = useLoading();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
+  const activeUser = user ?? fallbackUser;
+  const projectCount = String(activeUser.projects.length).padStart(2, "0");
 
   return (
     <section
@@ -14,15 +19,13 @@ export default function ProjectsDisplay() {
       className="w-full bg-black py-16 text-white md:py-24"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-8">
-        {/* Optional Subtle Section Header with Blur */}
+        {/* Subtle Section Header with Blur */}
         <Blur inView>
           <div className="mb-10 flex items-end justify-between border-b border-white/10 pb-4">
             <h2 className="text-xs font-medium tracking-widest text-neutral-400 uppercase">
               Projects
             </h2>
-            <span className="text-xs text-neutral-500">
-              0{user.projects.length}
-            </span>
+            <span className="text-xs text-neutral-500">{projectCount}</span>
           </div>
         </Blur>
 
@@ -34,7 +37,7 @@ export default function ProjectsDisplay() {
             isMobile ? "grid-cols-1 gap-6" : "grid-cols-2 gap-6 lg:gap-8"
           }`}
         >
-          {user.projects.map((project, idx) => {
+          {activeUser.projects.map((project, idx) => {
             const isHovered = hoveredIdx === idx;
 
             return (

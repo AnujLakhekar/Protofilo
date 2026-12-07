@@ -1,52 +1,56 @@
-import { useState } from "react"
-import { Menu, X } from "lucide-react"
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-} from "../components/ui/navigation-menu"
-import { useDevice } from "../hookes/useDevice"
-import user from "../dummy/user.json"
+} from "../components/ui/navigation-menu";
+import { useDevice } from "../hookes/useDevice";
+import { useLoading } from "../provider/Loading_context";
+import fallbackUser from "../dummy/user.json";
 
 const getSocialLabel = (url: string) => {
-  if (url.includes("github")) return "GitHub"
-  if (url.includes("linkedin")) return "LinkedIn"
-  if (url.includes("x.com") || url.includes("twitter")) return "X"
-  if (url.includes("discord")) return "Discord"
-  return "Social"
-}
+  if (url.includes("github")) return "GitHub";
+  if (url.includes("linkedin")) return "LinkedIn";
+  if (url.includes("x.com") || url.includes("twitter")) return "X";
+  if (url.includes("discord")) return "Discord";
+  return "Social";
+};
 
 export default function Navbar({ show = true }: { show?: boolean }) {
-  const { isMobile } = useDevice()
-  const [menuOpen, setMenuOpen] = useState(false)
+  const { isMobile } = useDevice();
+  const { user } = useLoading();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  if (!show) return null
+  if (!show) return null;
+
+  const activeUser = user ?? fallbackUser;
 
   const navLinks = [
     { label: "Home", href: "#home", external: false },
-    ...user.personal.social.map((link) => ({
+    ...activeUser.personal.social.map((link) => ({
       label: getSocialLabel(link),
       href: link,
       external: true,
     })),
-  ]
+  ];
 
   return (
     <header className="relative w-full bg-black text-white">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:h-24 md:px-8">
         {/* Left: Avatar + Name */}
         <a href="#home" className="flex items-center gap-3">
-          {user.personal.image && (
+          {activeUser.personal.image && (
             <img
-              src={user.personal.image}
-              alt={user.personal.name}
+              src={activeUser.personal.image}
+              alt={activeUser.personal.name}
               className="h-9 w-9 rounded-full border border-white/20 object-cover"
             />
           )}
           <span className="text-xl font-extrabold tracking-tight text-white uppercase">
-            {user.personal.name}.
+            {activeUser.personal.name}.
           </span>
         </a>
 
@@ -61,26 +65,23 @@ export default function Navbar({ show = true }: { show?: boolean }) {
             {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         ) : (
-          <>
-            {/* Center: Dynamic Links from user.json */}
-            <NavigationMenu>
-              <NavigationMenuList className="gap-8">
-                {navLinks.map((item) => (
-                  <NavigationMenuItem key={item.label}>
-                    <NavigationMenuLink
-                      href={item.href}
-                      target={item.external ? "_blank" : undefined}
-                      rel={item.external ? "noopener noreferrer" : undefined}
-                      className="bg-transparent px-2 py-1 text-sm font-normal text-neutral-300 transition-colors hover:bg-transparent hover:text-white focus:bg-transparent focus:text-white"
-                    >
-                      {item.label}
-                    </NavigationMenuLink>
-                  </NavigationMenuItem>
-                ))}
-              </NavigationMenuList>
-            </NavigationMenu>
-
-          </>
+          /* Center: Dynamic Links from Firestore / fallback */
+          <NavigationMenu>
+            <NavigationMenuList className="gap-8">
+              {navLinks.map((item) => (
+                <NavigationMenuItem key={item.label}>
+                  <NavigationMenuLink
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    className="bg-transparent px-2 py-1 text-sm font-normal text-neutral-300 transition-colors hover:bg-transparent hover:text-white focus:bg-transparent focus:text-white"
+                  >
+                    {item.label}
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
         )}
       </div>
 
@@ -104,5 +105,5 @@ export default function Navbar({ show = true }: { show?: boolean }) {
         </div>
       )}
     </header>
-  )
+  );
 }

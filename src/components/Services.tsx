@@ -4,15 +4,16 @@ import { Accordion as AccordionPrimitive } from "radix-ui";
 import { AnimatePresence, motion } from "motion/react";
 import { Blur } from "@animate-ui/react/primitives/effects/blur";
 import { useDevice } from "../hookes/useDevice";
+import { useLoading } from "../provider/Loading_context";
 
-interface ServiceItem {
+export interface ServiceItem {
   number: string;
   title: string;
   description: string;
   images: string[];
 }
 
-const SERVICES: ServiceItem[] = [
+const DEFAULT_SERVICES: ServiceItem[] = [
   {
     number: "01",
     title: "Full-Stack Web Development",
@@ -47,6 +48,9 @@ export default function Services() {
   const { isMobile } = useDevice();
   const [openItem, setOpenItem] = React.useState<string>("02");
 
+  const { services } = useLoading();
+  const servicesList = services.length > 0 ? services : DEFAULT_SERVICES;
+
   return (
     <section
       id="services"
@@ -68,7 +72,7 @@ export default function Services() {
           onValueChange={setOpenItem}
           className="w-full divide-y divide-white/15 border-t border-b border-white/15"
         >
-          {SERVICES.map((service) => {
+          {servicesList.map((service) => {
             const isOpen = openItem === service.number;
 
             return (
@@ -124,7 +128,7 @@ export default function Services() {
                             </p>
 
                             {/* Preview Thumbnails Row */}
-                            {service.images.length > 0 && (
+                            {service.images?.length > 0 && (
                               <div
                                 className={`mt-6 grid gap-4 ${
                                   isMobile

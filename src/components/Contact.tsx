@@ -1,6 +1,7 @@
 import { ArrowUpRight, Globe } from "lucide-react";
 import { Blur } from "@animate-ui/react/primitives/effects/blur";
-import user from "../dummy/user.json";
+import { useLoading } from "../provider/Loading_context";
+import fallbackUser from "../dummy/user.json";
 
 const getSocialIcon = (url: string) => {
   if (url.includes("github")) {
@@ -38,6 +39,9 @@ const getSocialAriaLabel = (url: string) => {
 };
 
 export default function Contact() {
+  const { user } = useLoading();
+  const activeUser = user ?? fallbackUser;
+
   return (
     <footer
       id="contact"
@@ -47,7 +51,7 @@ export default function Contact() {
         {/* Centered Row of Square Dark Social Tiles */}
         <Blur inView>
           <div className="mb-10 flex items-center justify-center gap-3.5 md:mb-12">
-            {user.personal.social.map((link) => (
+            {activeUser.personal.social.map((link) => (
               <a
                 key={link}
                 href={link}
@@ -65,7 +69,7 @@ export default function Contact() {
         {/* Oversized "Let's Talk ↗" Underlined CTA */}
         <Blur inView delay={120}>
           <a
-            href={user.contact.discord}
+            href={activeUser.contact.discord}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-4 border-b-2 border-white pb-2.5 text-5xl font-normal tracking-tight text-white transition-opacity duration-300 hover:opacity-80 sm:text-6xl md:gap-6 md:pb-3 md:text-7xl"

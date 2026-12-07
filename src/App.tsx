@@ -6,11 +6,13 @@ import {
   RotatingTextContainer,
 } from "@animate-ui/react/primitives/texts/rotating";
 import { useDevice } from "./hookes/useDevice";
-import user from "./dummy/user.json";
+import fallbackUser from "./dummy/user.json";
 import ProjectsDisplay from "./components/projects";
 import Services from "./components/Services";
 import About from "./components/About";
 import Contact from "./components/Contact";
+import { useLoading } from "./provider/Loading_context";
+
 
 export function Tagline({ elements }: { elements: string[] }) {
   return (
@@ -20,16 +22,22 @@ export function Tagline({ elements }: { elements: string[] }) {
   );
 }
 
-const SPECIALTIES = [
-  `${user.personal.jobTitle}.`,
-  "React & Next.js Apps.",
-  "User Experiences.",
-  "Clean UI & Scalable Code.",
-];
-
 export default function App() {
   const { isMobile, isTablet } = useDevice();
-  const displayName = user.personal.nickname || user.personal.name.split(" ")[0];
+  const { user } = useLoading();
+
+  // Fallback to dummy/user.json if Firestore document isn't returned
+  const activeUser = user ?? fallbackUser;
+
+  const displayName =
+    activeUser.personal.nickname || activeUser.personal.name.split(" ")[0];
+
+  const specialties = [
+    `${activeUser.personal.jobTitle}.`,
+    "React & Next.js Apps.",
+    "User Experiences.",
+    "Clean UI & Scalable Code.",
+  ];
 
   return (
     <main className="relative min-h-dvh w-full overflow-x-hidden bg-black text-white">
@@ -55,7 +63,7 @@ export default function App() {
             <div className="mb-2 text-base leading-snug font-normal tracking-tight text-neutral-200">
               <p>I&apos;m Specialized in</p>
               <div className="min-h-[1.4em] font-medium text-white">
-                <Tagline elements={SPECIALTIES} />
+                <Tagline elements={specialties} />
               </div>
             </div>
 
@@ -82,7 +90,7 @@ export default function App() {
             <div className="mb-3 text-xl leading-snug font-normal tracking-tight text-neutral-200 lg:text-[26px]">
               <p>I&apos;m Specialized in</p>
               <div className="min-h-[1.4em] font-medium text-white">
-                <Tagline elements={SPECIALTIES} />
+                <Tagline elements={specialties} />
               </div>
             </div>
 
