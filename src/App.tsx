@@ -1,6 +1,6 @@
 import Navbar from "./components/Navbar";
 import { Ascii } from "ascii.rest/react";
-import { tesseract } from "ascii.rest/pieces";
+import { tesseract, torusKnot, blackHole } from "ascii.rest/pieces";
 import {
   RotatingText,
   RotatingTextContainer,
@@ -12,6 +12,16 @@ import Services from "./components/Services";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import { useLoading } from "./provider/Loading_context";
+import SKillUI from "./components/SkillUI";
+import { useState } from "react";
+import { bigText } from "ascii.rest/pieces";
+
+
+const PIECES = [
+  { name: "TESSERACT // 4D", piece: tesseract },
+  { name: "TORUS KNOT", piece: torusKnot },
+  { name: "BLACK HOLE", piece: blackHole },
+];
 
 
 export function Tagline({ elements }: { elements: string[] }) {
@@ -24,6 +34,8 @@ export function Tagline({ elements }: { elements: string[] }) {
 
 export default function App() {
   const { isMobile, isTablet } = useDevice();
+  const [pieceIdx, setPieceIdx] = useState(0);
+  const currentPiece = PIECES[pieceIdx];
   const { user } = useLoading();
 
   // Fallback to dummy/user.json if Firestore document isn't returned
@@ -53,11 +65,19 @@ export default function App() {
           id="home"
           className="mx-auto flex h-dvh w-full flex-col justify-between px-5 pt-20 pb-8"
         >
-          <div className="flex flex-1 items-center justify-center overflow-hidden">
-            <div className="scale-[0.65] sm:scale-75">
-              <Ascii piece={tesseract} />
+          <button
+            type="button"
+            onClick={() => setPieceIdx((prev) => (prev + 1) % PIECES.length)}
+            aria-label="Switch ASCII geometry"
+            className="group relative flex flex-1 flex-col items-center justify-center overflow-hidden focus:outline-none"
+          >
+            <div className="scale-[0.65] transition-transform duration-300 active:scale-[0.62]">
+              <Ascii piece={currentPiece.piece} />
             </div>
-          </div>
+            <span className="mt-2 font-mono text-[10px] tracking-widest text-neutral-600 uppercase transition-colors group-hover:text-neutral-400">
+              [ {currentPiece.name} — TAP TO MORPH ]
+            </span>
+          </button>
 
           <div className="flex flex-col items-end text-right">
             <div className="mb-2 text-base leading-snug font-normal tracking-tight text-neutral-200">
@@ -103,6 +123,8 @@ export default function App() {
 
       {/* Projects Section */}
       <ProjectsDisplay />
+
+      <SKillUI tapScale={0.97} />
 
       {/* Services Accordion Section */}
       <Services />
