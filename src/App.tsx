@@ -123,7 +123,7 @@ export default function App() {
       {/* Projects Section */}
       <ProjectsDisplay />
 
-      <SKillUI tapScale={0.97} />
+      <SKillUI />
 
       {/* Services Accordion Section */}
       <Services />
