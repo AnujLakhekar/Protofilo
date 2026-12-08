@@ -14,6 +14,7 @@ import Contact from "./components/Contact";
 import { useLoading } from "./provider/Loading_context";
 import SKillUI from "./components/SkillUI";
 import { useState } from "react";
+import HakethonUi from "./components/Hackethon";
 
 
 const PIECES = [
@@ -122,6 +123,10 @@ export default function App() {
 
       {/* Projects Section */}
       <ProjectsDisplay />
+
+
+      {/* Hackethon Section */}
+      <HakethonUi />
 
       <SKillUI />
 
